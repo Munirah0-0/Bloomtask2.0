@@ -1,0 +1,805 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Achievements | BloomTask</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="../assets/images/favicon.svg">
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+    <style>
+        /* =================================
+           ACHIEVEMENTS PAGE
+           BLOOMTASK THEME INTEGRATION
+        ================================= */
+
+        .achievement-intro {
+            margin-bottom: 25px;
+        }
+
+        .achievement-intro p {
+            margin-top: 5px;
+        }
+
+        /* Productivity hero */
+
+        .achievement-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            margin-bottom: 24px;
+            border-radius: var(--radius);
+            background:
+                linear-gradient(
+                    120deg,
+                    var(--surface-2),
+                    var(--surface-3)
+                );
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .achievement-hero::after {
+            content: "✦";
+            position: absolute;
+            right: 45px;
+            top: 15px;
+            font-size: 110px;
+            color: var(--gold);
+            opacity: .12;
+            pointer-events: none;
+        }
+
+        .hero-label {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-score {
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 6vw, 64px);
+            line-height: 1.2;
+            margin: 14px 0;
+            font-weight: 600;
+        }
+
+        .hero-description {
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .hero-progress {
+            max-width: 650px;
+            margin-top: 22px;
+        }
+
+        .hero-progress .progress-track {
+            height: 10px;
+            background: var(--surface);
+        }
+
+        .hero-progress .progress-fill {
+            background: var(--gold);
+        }
+
+        .hero-progress-text {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* Statistics */
+
+        .achievement-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .achievement-stat {
+            position: relative;
+            overflow: hidden;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: transform .25s ease,
+                        border-color .25s ease;
+        }
+
+        .achievement-stat:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .achievement-stat::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--gold);
+        }
+
+        .achievement-stat-icon {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .achievement-stat-label {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .achievement-stat-number {
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin: 5px 0;
+        }
+
+        .achievement-stat-description {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        /* Section headings */
+
+        .achievement-section {
+            margin-bottom: 35px;
+        }
+
+        .achievement-section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .achievement-section-heading h2 {
+            margin-bottom: 4px;
+        }
+
+        .achievement-section-heading p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .achievement-count {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--gold);
+            background: var(--surface-2);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* Achievement cards */
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .achievement-card {
+            position: relative;
+            padding: 23px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: transform .25s ease,
+                        border-color .25s ease,
+                        box-shadow .25s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+        }
+
+        .achievement-card.unlocked {
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--surface),
+                    var(--surface-2)
+                );
+            border-color: var(--gold-dark);
+        }
+
+        .achievement-card.locked {
+            opacity: .72;
+        }
+
+        .achievement-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .achievement-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            font-size: 27px;
+        }
+
+        .achievement-card.unlocked .achievement-icon {
+            border-color: var(--gold-dark);
+        }
+
+        .achievement-lock {
+            color: var(--text-muted);
+            font-size: 17px;
+        }
+
+        .achievement-card h3 {
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .achievement-card p {
+            color: var(--text-muted);
+            font-size: 12px;
+            min-height: 38px;
+            margin: 0 0 16px;
+        }
+
+        .progress-track {
+            height: 7px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: var(--gold);
+            transition: width 1s ease;
+        }
+
+        .achievement-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .8px;
+        }
+
+        .achievement-status {
+            color: var(--text-muted);
+        }
+
+        .achievement-card.unlocked .achievement-status {
+            color: var(--success);
+        }
+
+        .achievement-progress-text {
+            color: var(--text-muted);
+        }
+
+        /* Closing message */
+
+        .achievement-note {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 22px;
+            margin-bottom: 25px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            border-radius: var(--radius);
+        }
+
+        .achievement-note-icon {
+            font-size: 28px;
+        }
+
+        .achievement-note strong {
+            color: var(--gold);
+        }
+
+        .achievement-note p {
+            margin: 3px 0 0;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 1000px) {
+            .achievement-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .achievement-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .achievement-stats,
+            .achievement-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-hero {
+                padding: 23px;
+            }
+
+            .achievement-hero::after {
+                right: 15px;
+                font-size: 75px;
+            }
+
+            .achievement-section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- BRAND AND TOP ACTIONS -->
+    <div class="brand">
+
+        <div class="brand-logo">
+    <img
+        src="../assets/images/bloomtask-logo.png"
+        alt="BloomTask Logo"
+        class="brand-icon"
+    >
+
+    <div class="brand-text">
+        <div class="brand-name">BloomTask</div>
+        <div class="brand-subtitle">
+            PERSONAL WORKSPACE
+        </div>
+    </div>
+</div>
+
+        <div class="brand-actions">
+
+            <!-- LIGHT / DARK MODE -->
+            <button
+                type="button"
+                class="brand-action-btn"
+                data-theme-toggle
+                title="Toggle Light/Dark Mode"
+                aria-label="Toggle Light/Dark Mode"
+            >
+                <span data-theme-icon>☀</span>
+                <span data-theme-label class="visually-hidden">
+                    Light Mode
+                </span>
+            </button>
+
+            <!-- SIGN OUT -->
+            <a
+                href="../login.html"
+                class="brand-action-btn"
+                title="Sign Out"
+                aria-label="Sign Out"
+            >
+                ↪
+            </a>
+
+        </div>
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="sidebar-label">Workspace</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/dashboard.html"
+           class="nav-link ">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="../pages/tasks.html"
+           class="nav-link ">
+            <span class="nav-icon">▤</span>
+            My Tasks
+        </a>
+
+        <a href="../pages/focus.html"
+            class="nav-link ">
+            <span class="nav-icon">◷</span>
+            Focus Mode
+        </a>
+
+        <a href="../pages/smart-planner.html"
+            class="nav-link ">
+            <span class="nav-icon">✦</span>
+            Smart Planner
+        </a>
+
+        <a href="../pages/bloom-ai.html"
+            class="nav-link ">
+            <span class="nav-icon">⌘</span>
+            Bloom AI
+        </a>
+
+        <a href="../pages/categories.html"
+           class="nav-link ">
+            <span class="nav-icon">◈</span>
+            Categories
+        </a>
+
+        <a href="../pages/calendar.html"
+           class="nav-link ">
+            <span class="nav-icon">▦</span>
+            Calendar
+        </a>
+
+        <a href="../pages/analytics.html"
+           class="nav-link ">
+            <span class="nav-icon">▥</span>
+            Analytics
+        </a>
+
+        <a href="../pages/achievements.html"
+            class="nav-link ">
+            <span class="nav-icon">🏆</span>
+            Achievements
+        </a>
+
+    </nav>
+
+    <!-- ACCOUNT -->
+    <div class="sidebar-label">Account</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/profile.html"
+           class="nav-link ">
+            <span class="nav-icon">♙</span>
+            My Profile
+        </a>
+
+        <a href="../pages/settings.html"
+           class="nav-link ">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </a>
+
+    </nav>
+
+</aside>
+
+
+    <main class="main-content">
+
+        <div class="page-container">
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div class="page-header-top">
+
+                    <button type="button"
+                            class="mobile-menu-button"
+                            id="mobileMenuButton">
+                        ☰
+                    </button>
+
+                    <div>
+                        <p class="page-subtitle">
+                            YOUR PRODUCTIVITY JOURNEY
+                        </p>
+
+                        <h1>Achievements & Rewards</h1>
+
+                        <p>
+                            Every completed task is another step
+                            towards becoming your best self.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCTIVITY SCORE -->
+
+            <section class="achievement-hero">
+
+                <div class="hero-label">
+                    ✦ Your Productivity Score
+                </div>
+
+                <div class="hero-score">
+                    %
+                </div>
+
+                <p class="hero-description">
+                    Keep completing tasks and watch your progress grow.
+                </p>
+
+                <div class="hero-progress">
+
+                    <div class="progress-track">
+                        <div class="progress-fill"
+                             style="width: %">
+                        </div>
+                    </div>
+
+                    <div class="hero-progress-text">
+                        <span>
+                             completed out of
+                             total tasks
+                        </span>
+
+                        <span>%</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+
+            <section class="achievement-stats">
+
+                <div class="achievement-stat">
+                    <div class="achievement-stat-icon">✓</div>
+                    <div class="achievement-stat-label">Completed Tasks</div>
+                    <div class="achievement-stat-number">
+                        
+                    </div>
+                    <div class="achievement-stat-description">
+                        Successfully finished
+                    </div>
+                </div>
+
+                <div class="achievement-stat">
+                    <div class="achievement-stat-icon">◷</div>
+                    <div class="achievement-stat-label">Pending Tasks</div>
+                    <div class="achievement-stat-number">
+                        
+                    </div>
+                    <div class="achievement-stat-description">
+                        Awaiting completion
+                    </div>
+                </div>
+
+                <div class="achievement-stat">
+                    <div class="achievement-stat-icon">🔥</div>
+                    <div class="achievement-stat-label">Current Streak</div>
+                    <div class="achievement-stat-number">
+                        
+                    </div>
+                    <div class="achievement-stat-description">
+                        Consecutive active days
+                    </div>
+                </div>
+
+                <div class="achievement-stat">
+                    <div class="achievement-stat-icon">🏆</div>
+                    <div class="achievement-stat-label">Achievements</div>
+                    <div class="achievement-stat-number">
+                        /
+                    </div>
+                    <div class="achievement-stat-description">
+                        Badges unlocked
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TASK MILESTONES -->
+
+            <section class="achievement-section">
+
+                <div class="achievement-section-heading">
+
+                    <div>
+                        <h2>Task Milestones</h2>
+                        <p>Earn badges by completing more tasks.</p>
+                    </div>
+
+                    <span class="achievement-count">
+                         Tasks Completed
+                    </span>
+
+                </div>
+
+                <div class="achievement-grid">
+
+                    
+
+                        
+
+                        <article class="achievement-card
+                            ">
+
+                            <div class="achievement-card-top">
+
+                                <div class="achievement-icon">
+                                    
+                                </div>
+
+                                <div class="achievement-lock">
+                                    
+                                </div>
+
+                            </div>
+
+                            <h3></h3>
+
+                            <p></p>
+
+                            <div class="progress-track">
+                                <div class="progress-fill"
+                                     style="width: %">
+                                </div>
+                            </div>
+
+                            <div class="achievement-card-bottom">
+
+                                <span class="achievement-status">
+                                    
+                                </span>
+
+                                <span class="achievement-progress-text">
+                                    
+                                    /
+                                </span>
+
+                            </div>
+
+                        </article>
+
+                    
+
+                </div>
+
+            </section>
+
+            <!-- STREAK MILESTONES -->
+
+            <section class="achievement-section">
+
+                <div class="achievement-section-heading">
+
+                    <div>
+                        <h2>Consistency Awards</h2>
+                        <p>Build a daily habit and maintain your streak.</p>
+                    </div>
+
+                    <span class="achievement-count">
+                        Best Streak:  Days
+                    </span>
+
+                </div>
+
+                <div class="achievement-grid">
+
+                    
+
+                        
+
+                        <article class="achievement-card
+                            ">
+
+                            <div class="achievement-card-top">
+
+                                <div class="achievement-icon">
+                                    
+                                </div>
+
+                                <div class="achievement-lock">
+                                    
+                                </div>
+
+                            </div>
+
+                            <h3></h3>
+
+                            <p></p>
+
+                            <div class="progress-track">
+                                <div class="progress-fill"
+                                     style="width: %">
+                                </div>
+                            </div>
+
+                            <div class="achievement-card-bottom">
+
+                                <span class="achievement-status">
+                                    
+                                </span>
+
+                                <span class="achievement-progress-text">
+                                    
+                                    / DAYS
+                                </span>
+
+                            </div>
+
+                        </article>
+
+                    
+
+                </div>
+
+            </section>
+
+            <!-- PRODUCTIVITY MESSAGE -->
+
+            <div class="achievement-note">
+
+                <div class="achievement-note-icon">🌱</div>
+
+                <div>
+                    <strong>Every small step counts.</strong>
+
+                    <p>
+                        Your productivity score reflects your completed
+                        tasks. Your streak tracks consecutive calendar
+                        days with at least one completed task.
+                        Keep growing at your own pace!
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- IMPORTANT: Load BloomTask's existing JavaScript -->
+<script src="../assets/js/script.js"></script>
+
+<script src="../assets/js/github-pages-mode.js"></script>
+</body>
+</html>

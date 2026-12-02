@@ -1,0 +1,269 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | BloomTask</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- BRAND AND TOP ACTIONS -->
+    <div class="brand">
+
+        <div class="brand-logo">
+    <img
+        src="../assets/images/bloomtask-logo.png"
+        alt="BloomTask Logo"
+        class="brand-icon"
+    >
+
+    <div class="brand-text">
+        <div class="brand-name">BloomTask</div>
+        <div class="brand-subtitle">
+            PERSONAL WORKSPACE
+        </div>
+    </div>
+</div>
+
+        <div class="brand-actions">
+
+            <!-- LIGHT / DARK MODE -->
+            <button
+                type="button"
+                class="brand-action-btn"
+                data-theme-toggle
+                title="Toggle Light/Dark Mode"
+                aria-label="Toggle Light/Dark Mode"
+            >
+                <span data-theme-icon>☀</span>
+                <span data-theme-label class="visually-hidden">
+                    Light Mode
+                </span>
+            </button>
+
+            <!-- SIGN OUT -->
+            <a
+                href="../login.html"
+                class="brand-action-btn"
+                title="Sign Out"
+                aria-label="Sign Out"
+            >
+                ↪
+            </a>
+
+        </div>
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="sidebar-label">Workspace</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/dashboard.html"
+           class="nav-link ">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="../pages/tasks.html"
+           class="nav-link ">
+            <span class="nav-icon">▤</span>
+            My Tasks
+        </a>
+
+        <a href="../pages/focus.html"
+            class="nav-link ">
+            <span class="nav-icon">◷</span>
+            Focus Mode
+        </a>
+
+        <a href="../pages/smart-planner.html"
+            class="nav-link ">
+            <span class="nav-icon">✦</span>
+            Smart Planner
+        </a>
+
+        <a href="../pages/bloom-ai.html"
+            class="nav-link ">
+            <span class="nav-icon">⌘</span>
+            Bloom AI
+        </a>
+
+        <a href="../pages/categories.html"
+           class="nav-link ">
+            <span class="nav-icon">◈</span>
+            Categories
+        </a>
+
+        <a href="../pages/calendar.html"
+           class="nav-link ">
+            <span class="nav-icon">▦</span>
+            Calendar
+        </a>
+
+        <a href="../pages/analytics.html"
+           class="nav-link ">
+            <span class="nav-icon">▥</span>
+            Analytics
+        </a>
+
+        <a href="../pages/achievements.html"
+            class="nav-link ">
+            <span class="nav-icon">🏆</span>
+            Achievements
+        </a>
+
+    </nav>
+
+    <!-- ACCOUNT -->
+    <div class="sidebar-label">Account</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/profile.html"
+           class="nav-link ">
+            <span class="nav-icon">♙</span>
+            My Profile
+        </a>
+
+        <a href="../pages/settings.html"
+           class="nav-link ">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </a>
+
+    </nav>
+
+</aside>
+
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <h1>My Profile</h1>
+                <p class="page-subtitle">
+                    Manage your personal account information.
+                </p>
+            </div>
+        </div>
+
+        
+            <div class="alert alert-">
+                
+            </div>
+        
+
+        
+            <div class="alert alert-error">
+                
+            </div>
+        
+
+        <div class="profile-layout">
+
+            <!-- Profile Summary -->
+            <div class="card profile-summary">
+
+                <div class="profile-avatar">
+                    
+                </div>
+
+                <h2></h2>
+
+                <p class="profile-email">
+                    
+                </p>
+
+                <div class="profile-divider"></div>
+
+                <div class="profile-info-row">
+                    <span>Account Created</span>
+                    <strong>
+                        
+                    </strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>Account ID</span>
+                    <strong>#</strong>
+                </div>
+
+            </div>
+
+            <!-- Edit Profile -->
+            <div class="card profile-edit-card">
+
+                <div class="card-header">
+                    <h2>Edit Profile</h2>
+                </div>
+
+                <form method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="">
+
+                    <div class="form-group">
+                        <label class="form-label" for="username">
+                            Username
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="username"
+                               name="username"
+                               maxlength="50"
+                               value=""
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               id="email"
+                               name="email"
+                               maxlength="100"
+                               value=""
+                               required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Changes
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../assets/js/script.js"></script>
+
+<script src="../assets/js/github-pages-mode.js"></script>
+</body>
+</html>

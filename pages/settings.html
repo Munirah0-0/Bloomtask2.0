@@ -1,0 +1,279 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | BloomTask</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="../assets/images/favicon.svg">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- BRAND AND TOP ACTIONS -->
+    <div class="brand">
+
+        <div class="brand-logo">
+    <img
+        src="../assets/images/bloomtask-logo.png"
+        alt="BloomTask Logo"
+        class="brand-icon"
+    >
+
+    <div class="brand-text">
+        <div class="brand-name">BloomTask</div>
+        <div class="brand-subtitle">
+            PERSONAL WORKSPACE
+        </div>
+    </div>
+</div>
+
+        <div class="brand-actions">
+
+            <!-- LIGHT / DARK MODE -->
+            <button
+                type="button"
+                class="brand-action-btn"
+                data-theme-toggle
+                title="Toggle Light/Dark Mode"
+                aria-label="Toggle Light/Dark Mode"
+            >
+                <span data-theme-icon>☀</span>
+                <span data-theme-label class="visually-hidden">
+                    Light Mode
+                </span>
+            </button>
+
+            <!-- SIGN OUT -->
+            <a
+                href="../login.html"
+                class="brand-action-btn"
+                title="Sign Out"
+                aria-label="Sign Out"
+            >
+                ↪
+            </a>
+
+        </div>
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="sidebar-label">Workspace</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/dashboard.html"
+           class="nav-link ">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="../pages/tasks.html"
+           class="nav-link ">
+            <span class="nav-icon">▤</span>
+            My Tasks
+        </a>
+
+        <a href="../pages/focus.html"
+            class="nav-link ">
+            <span class="nav-icon">◷</span>
+            Focus Mode
+        </a>
+
+        <a href="../pages/smart-planner.html"
+            class="nav-link ">
+            <span class="nav-icon">✦</span>
+            Smart Planner
+        </a>
+
+        <a href="../pages/bloom-ai.html"
+            class="nav-link ">
+            <span class="nav-icon">⌘</span>
+            Bloom AI
+        </a>
+
+        <a href="../pages/categories.html"
+           class="nav-link ">
+            <span class="nav-icon">◈</span>
+            Categories
+        </a>
+
+        <a href="../pages/calendar.html"
+           class="nav-link ">
+            <span class="nav-icon">▦</span>
+            Calendar
+        </a>
+
+        <a href="../pages/analytics.html"
+           class="nav-link ">
+            <span class="nav-icon">▥</span>
+            Analytics
+        </a>
+
+        <a href="../pages/achievements.html"
+            class="nav-link ">
+            <span class="nav-icon">🏆</span>
+            Achievements
+        </a>
+
+    </nav>
+
+    <!-- ACCOUNT -->
+    <div class="sidebar-label">Account</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/profile.html"
+           class="nav-link ">
+            <span class="nav-icon">♙</span>
+            My Profile
+        </a>
+
+        <a href="../pages/settings.html"
+           class="nav-link ">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </a>
+
+    </nav>
+
+</aside>
+
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <h1>Settings</h1>
+                <p class="page-subtitle">
+                    Personalise your BloomTask experience.
+                </p>
+            </div>
+        </div>
+
+        <div class="settings-container">
+
+            <!-- APPEARANCE -->
+            <div class="card settings-card">
+
+                <div class="settings-heading">
+                    <div class="settings-icon">◐</div>
+
+                    <div>
+                        <h2>Appearance</h2>
+                        <p>Choose how BloomTask looks on your screen.</p>
+                    </div>
+                </div>
+
+                <div class="theme-switch-buttons">
+
+                    <button type="button"
+                            class="theme-switch-btn"
+                            data-theme-choice="light">
+                        ☀ Light Mode
+                    </button>
+
+                    <button type="button"
+                            class="theme-switch-btn"
+                            data-theme-choice="dark">
+                        ☾ Dark Mode
+                    </button>
+
+                </div>
+
+                <p class="settings-note">
+                    Your theme preference is saved automatically
+                    on this browser.
+                </p>
+
+            </div>
+
+            <!-- ACCOUNT -->
+            <div class="card settings-card">
+
+                <div class="settings-heading">
+                    <div class="settings-icon">♙</div>
+
+                    <div>
+                        <h2>Account</h2>
+                        <p>Manage your personal account information.</p>
+                    </div>
+                </div>
+
+                <div class="settings-account-row">
+                    <div>
+                        <span class="settings-label">Username</span>
+                        <strong></strong>
+                    </div>
+
+                    <a href="profile.html" class="btn btn-secondary">
+                        Edit Profile
+                    </a>
+                </div>
+
+                <div class="settings-account-row">
+                    <div>
+                        <span class="settings-label">Email Address</span>
+                        <strong></strong>
+                    </div>
+
+                    <a href="profile.html" class="btn btn-secondary">
+                        Edit
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- PREFERENCES -->
+            <div class="card settings-card">
+
+                <div class="settings-heading">
+                    <div class="settings-icon">⚙</div>
+
+                    <div>
+                        <h2>Preferences</h2>
+                        <p>Personal preferences for your workspace.</p>
+                    </div>
+                </div>
+
+                <div class="settings-account-row">
+                    <div>
+                        <span class="settings-label">Default Theme</span>
+                        <strong id="current-theme-label">Dark Mode</strong>
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="reset-theme">
+                        Reset to Dark
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../assets/js/script.js"></script>
+
+<script src="../assets/js/github-pages-mode.js"></script>
+</body>
+</html>

@@ -1,0 +1,826 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Planner | BloomTask</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="../assets/images/favicon.svg">
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+    <style>
+
+        /* =====================================
+           SMART PLANNER DESIGN
+        ===================================== */
+
+        .smart-planner {
+            display: flex;
+            flex-direction: column;
+            gap: 23px;
+        }
+
+        .planner-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .planner-heading h1 {
+            margin: 0 0 7px;
+        }
+
+        .planner-heading p {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        .planner-tag {
+            padding: 9px 15px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* SUMMARY */
+
+        .planner-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .planner-stat {
+            padding: 21px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            transition: transform .25s ease;
+        }
+
+        .planner-stat:hover {
+            transform: translateY(-4px);
+        }
+
+        .planner-stat span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .planner-stat strong {
+            display: block;
+            margin-top: 10px;
+            color: var(--text);
+            font-size: 30px;
+        }
+
+        /* RECOMMENDATION */
+
+        .planner-recommendation {
+            position: relative;
+            overflow: hidden;
+            padding: 25px;
+            border: 1px solid rgba(198,161,91,.35);
+            border-radius: 18px;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(198,161,91,.17),
+                    rgba(198,161,91,.035)
+                );
+        }
+
+        .recommendation-label {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .planner-recommendation h2 {
+            margin: 10px 0;
+            color: var(--text);
+            font-size: 21px;
+        }
+
+        .planner-recommendation p {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .recommendation-score {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            background: rgba(198,161,91,.16);
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* TASK LIST */
+
+        .planner-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .planner-task {
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--surface);
+            transition: transform .25s ease,
+                        border-color .25s ease;
+            animation: plannerAppear .45s ease both;
+        }
+
+        .planner-task:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+
+        .planner-task:first-child {
+            border-left: 4px solid var(--gold);
+        }
+
+        @keyframes plannerAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        .planner-task-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .planner-task h3 {
+            margin: 0 0 8px;
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        .planner-task-description {
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .planner-task-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 13px;
+        }
+
+        .planner-chip {
+            padding: 6px 10px;
+            border-radius: 7px;
+            background: var(--surface-2);
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .urgency-badge {
+            flex-shrink: 0;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .urgency-critical {
+            background: rgba(207,119,112,.16);
+            color: #d77970;
+        }
+
+        .urgency-high {
+            background: rgba(211,166,95,.17);
+            color: #c99b50;
+        }
+
+        .urgency-moderate {
+            background: rgba(112,151,184,.16);
+            color: #7199b8;
+        }
+
+        .urgency-low {
+            background: rgba(112,173,138,.16);
+            color: #79ad8d;
+        }
+
+        /* SCORE */
+
+        .planner-score-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 13px 0 7px;
+        }
+
+        .planner-score-row span {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .planner-score-row strong {
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        .planner-score-track {
+            width: 100%;
+            height: 7px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--surface-2);
+        }
+
+        .planner-score-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(
+                90deg,
+                #79ad8d,
+                #c6a15b,
+                #cf7770
+            );
+            animation: scoreGrow 1s ease both;
+        }
+
+        @keyframes scoreGrow {
+            from { width: 0; }
+        }
+
+        /* REASONS */
+
+        .planner-reasons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 13px;
+        }
+
+        .planner-reason {
+            padding: 5px 9px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        .planner-complete-form {
+            margin-top: 15px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .planner-complete-btn {
+            padding: 9px 15px;
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .planner-complete-btn:hover {
+            background: var(--gold);
+            color: #17120a;
+        }
+
+        /* EMPTY STATE */
+
+        .planner-empty {
+            padding: 55px 20px;
+            border: 1px dashed var(--border);
+            border-radius: 17px;
+            text-align: center;
+            background: var(--surface);
+        }
+
+        .planner-empty-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .planner-empty h2 {
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .planner-empty p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .planner-empty a {
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .planner-method {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--surface);
+        }
+
+        .planner-method h3 {
+            margin: 0 0 12px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .planner-method p {
+            margin: 7px 0;
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 700px) {
+
+            .planner-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .planner-task-top {
+                flex-direction: column;
+            }
+
+            .planner-recommendation {
+                padding: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- BRAND AND TOP ACTIONS -->
+    <div class="brand">
+
+        <div class="brand-logo">
+    <img
+        src="../assets/images/bloomtask-logo.png"
+        alt="BloomTask Logo"
+        class="brand-icon"
+    >
+
+    <div class="brand-text">
+        <div class="brand-name">BloomTask</div>
+        <div class="brand-subtitle">
+            PERSONAL WORKSPACE
+        </div>
+    </div>
+</div>
+
+        <div class="brand-actions">
+
+            <!-- LIGHT / DARK MODE -->
+            <button
+                type="button"
+                class="brand-action-btn"
+                data-theme-toggle
+                title="Toggle Light/Dark Mode"
+                aria-label="Toggle Light/Dark Mode"
+            >
+                <span data-theme-icon>☀</span>
+                <span data-theme-label class="visually-hidden">
+                    Light Mode
+                </span>
+            </button>
+
+            <!-- SIGN OUT -->
+            <a
+                href="../login.html"
+                class="brand-action-btn"
+                title="Sign Out"
+                aria-label="Sign Out"
+            >
+                ↪
+            </a>
+
+        </div>
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="sidebar-label">Workspace</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/dashboard.html"
+           class="nav-link ">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="../pages/tasks.html"
+           class="nav-link ">
+            <span class="nav-icon">▤</span>
+            My Tasks
+        </a>
+
+        <a href="../pages/focus.html"
+            class="nav-link ">
+            <span class="nav-icon">◷</span>
+            Focus Mode
+        </a>
+
+        <a href="../pages/smart-planner.html"
+            class="nav-link ">
+            <span class="nav-icon">✦</span>
+            Smart Planner
+        </a>
+
+        <a href="../pages/bloom-ai.html"
+            class="nav-link ">
+            <span class="nav-icon">⌘</span>
+            Bloom AI
+        </a>
+
+        <a href="../pages/categories.html"
+           class="nav-link ">
+            <span class="nav-icon">◈</span>
+            Categories
+        </a>
+
+        <a href="../pages/calendar.html"
+           class="nav-link ">
+            <span class="nav-icon">▦</span>
+            Calendar
+        </a>
+
+        <a href="../pages/analytics.html"
+           class="nav-link ">
+            <span class="nav-icon">▥</span>
+            Analytics
+        </a>
+
+        <a href="../pages/achievements.html"
+            class="nav-link ">
+            <span class="nav-icon">🏆</span>
+            Achievements
+        </a>
+
+    </nav>
+
+    <!-- ACCOUNT -->
+    <div class="sidebar-label">Account</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/profile.html"
+           class="nav-link ">
+            <span class="nav-icon">♙</span>
+            My Profile
+        </a>
+
+        <a href="../pages/settings.html"
+           class="nav-link ">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </a>
+
+    </nav>
+
+</aside>
+
+
+    <main class="main-content smart-planner">
+
+        <!-- HEADER -->
+
+        <div class="planner-heading">
+
+            <div>
+                <h1>Smart Priority Planner</h1>
+
+                <p>
+                    Let BloomTask analyse your tasks
+                    and recommend what to do next.
+                </p>
+            </div>
+
+            <div class="planner-tag">
+                ✦ SMART ENGINE ACTIVE
+            </div>
+
+        </div>
+
+
+        <!-- FLASH MESSAGE -->
+
+        
+
+            <div class="alert ">
+                
+            </div>
+
+        
+
+
+        <!-- SUMMARY -->
+
+        <section class="planner-summary">
+
+            <div class="planner-stat">
+                <span>Total Pending Tasks</span>
+                <strong></strong>
+            </div>
+
+            <div class="planner-stat">
+                <span>Critical Tasks</span>
+                <strong></strong>
+            </div>
+
+            <div class="planner-stat">
+                <span>High Urgency Tasks</span>
+                <strong></strong>
+            </div>
+
+        </section>
+
+
+        <!-- RECOMMENDATION -->
+
+        
+
+            <section class="planner-recommendation">
+
+                <div class="recommendation-label">
+                    ✦ Recommended Next Task
+                </div>
+
+                <h2>
+                    
+                </h2>
+
+                <p>
+                    BloomTask recommends this task because it
+                    has the highest urgency score among your
+                    pending tasks.
+                </p>
+
+                <div class="recommendation-score">
+                    Priority Score:
+                     / 80
+                </div>
+
+            </section>
+
+        
+
+
+        <!-- TASK RANKING -->
+
+        <section>
+
+            <div class="page-header">
+                <div>
+                    <h2>Ranked Task Recommendations</h2>
+                    <p class="page-subtitle">
+                        Tasks are automatically ranked
+                        according to urgency.
+                    </p>
+                </div>
+            </div>
+
+            
+
+                <div class="planner-empty">
+
+                    <div class="planner-empty-icon">✦</div>
+
+                    <h2>You're all caught up!</h2>
+
+                    <p>
+                        You have no pending tasks.
+                        Add a new task to let BloomTask
+                        analyse your workload.
+                    </p>
+
+                    <a href="tasks.html" class="btn btn-primary">
+                        Create a Task
+                    </a>
+
+                </div>
+
+            
+
+                <div class="planner-list">
+
+                    
+
+                        
+
+                        <article class="planner-task"
+                                 style="animation-delay: s">
+
+                            <div class="planner-task-top">
+
+                                <div>
+
+                                    <h3>
+                                        .
+                                        
+                                    </h3>
+
+                                    
+
+                                        <div class="planner-task-description">
+                                            
+                                        </div>
+
+                                    
+
+                                </div>
+
+                                <span class="urgency-badge urgency-">
+                                    
+                                </span>
+
+                            </div>
+
+
+                            <div class="planner-task-meta">
+
+                                <span class="planner-chip">
+                                    
+                                </span>
+
+                                <span class="planner-chip">
+                                     Priority
+                                </span>
+
+                                <span class="planner-chip">
+                                    
+                                </span>
+
+                            </div>
+
+
+                            <div class="planner-score-row">
+
+                                <span>Calculated Urgency Score</span>
+
+                                <strong>
+                                     / 80
+                                </strong>
+
+                            </div>
+
+
+                            <div class="planner-score-track">
+
+                                <div class="planner-score-fill"
+                                     style="width: %">
+                                </div>
+
+                            </div>
+
+
+                            <div class="planner-reasons">
+
+                                
+
+                                    <span class="planner-reason">
+                                        
+                                    </span>
+
+                                
+
+                            </div>
+
+
+                            <form method="POST"
+                                  class="planner-complete-form"
+                                  onsubmit="return confirm('Mark this task as completed?');">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="">
+
+                                <input type="hidden"
+                                       name="task_id"
+                                       value="">
+
+                                <button type="submit"
+                                        class="planner-complete-btn">
+
+                                    ✓ Mark as Completed
+
+                                </button>
+
+                            </form>
+
+                        </article>
+
+                    
+
+                </div>
+
+            
+
+        </section>
+
+
+        <!-- ALGORITHM EXPLANATION -->
+
+        <section class="planner-method">
+
+            <h3>How the Smart Priority Engine Works</h3>
+
+            <p>
+                <strong>Priority points:</strong>
+                High = 30, Medium = 20, Low = 10.
+            </p>
+
+            <p>
+                <strong>Due date points:</strong>
+                Overdue = 50, Today = 45, Tomorrow = 35,
+                Within 3 days = 25, Within 7 days = 15,
+                More than 7 days = 5.
+            </p>
+
+            <p>
+                <strong>Urgency score:</strong>
+                Priority points + Due date points.
+            </p>
+
+            <p>
+                <strong>Urgency classification:</strong>
+                Critical = 70 or above, High = 55–69,
+                Moderate = 35–54, Low = below 35.
+            </p>
+
+            <p>
+                Tasks without a due date receive no due-date
+                points. When scores are equal, the earlier
+                due date is ranked first.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../assets/js/script.js"></script>
+
+<script src="../assets/js/github-pages-mode.js"></script>
+</body>
+</html>

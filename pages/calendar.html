@@ -1,0 +1,313 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calendar | BloomTask</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="../assets/images/favicon.svg">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- BRAND AND TOP ACTIONS -->
+    <div class="brand">
+
+        <div class="brand-logo">
+    <img
+        src="../assets/images/bloomtask-logo.png"
+        alt="BloomTask Logo"
+        class="brand-icon"
+    >
+
+    <div class="brand-text">
+        <div class="brand-name">BloomTask</div>
+        <div class="brand-subtitle">
+            PERSONAL WORKSPACE
+        </div>
+    </div>
+</div>
+
+        <div class="brand-actions">
+
+            <!-- LIGHT / DARK MODE -->
+            <button
+                type="button"
+                class="brand-action-btn"
+                data-theme-toggle
+                title="Toggle Light/Dark Mode"
+                aria-label="Toggle Light/Dark Mode"
+            >
+                <span data-theme-icon>☀</span>
+                <span data-theme-label class="visually-hidden">
+                    Light Mode
+                </span>
+            </button>
+
+            <!-- SIGN OUT -->
+            <a
+                href="../login.html"
+                class="brand-action-btn"
+                title="Sign Out"
+                aria-label="Sign Out"
+            >
+                ↪
+            </a>
+
+        </div>
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="sidebar-label">Workspace</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/dashboard.html"
+           class="nav-link ">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="../pages/tasks.html"
+           class="nav-link ">
+            <span class="nav-icon">▤</span>
+            My Tasks
+        </a>
+
+        <a href="../pages/focus.html"
+            class="nav-link ">
+            <span class="nav-icon">◷</span>
+            Focus Mode
+        </a>
+
+        <a href="../pages/smart-planner.html"
+            class="nav-link ">
+            <span class="nav-icon">✦</span>
+            Smart Planner
+        </a>
+
+        <a href="../pages/bloom-ai.html"
+            class="nav-link ">
+            <span class="nav-icon">⌘</span>
+            Bloom AI
+        </a>
+
+        <a href="../pages/categories.html"
+           class="nav-link ">
+            <span class="nav-icon">◈</span>
+            Categories
+        </a>
+
+        <a href="../pages/calendar.html"
+           class="nav-link ">
+            <span class="nav-icon">▦</span>
+            Calendar
+        </a>
+
+        <a href="../pages/analytics.html"
+           class="nav-link ">
+            <span class="nav-icon">▥</span>
+            Analytics
+        </a>
+
+        <a href="../pages/achievements.html"
+            class="nav-link ">
+            <span class="nav-icon">🏆</span>
+            Achievements
+        </a>
+
+    </nav>
+
+    <!-- ACCOUNT -->
+    <div class="sidebar-label">Account</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/profile.html"
+           class="nav-link ">
+            <span class="nav-icon">♙</span>
+            My Profile
+        </a>
+
+        <a href="../pages/settings.html"
+           class="nav-link ">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </a>
+
+    </nav>
+
+</aside>
+
+
+    <main class="main-content">
+
+        <!-- Header -->
+        <div class="page-header">
+            <div class="page-header-top">
+                <div>
+                    <h1>Calendar</h1>
+                    <p class="page-subtitle">
+                        Keep track of your deadlines and plans.
+                    </p>
+                </div>
+
+                <a href="tasks.html" class="btn btn-primary">
+                    + View Tasks
+                </a>
+            </div>
+        </div>
+
+        <!-- Calendar Summary -->
+        <div class="card-grid">
+
+            <div class="stat-card">
+                <div class="stat-label">Monthly Tasks</div>
+                <div class="stat-value">
+                    
+                </div>
+                <div class="stat-description">
+                    Tasks with deadlines this month
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Pending</div>
+                <div class="stat-value">
+                
+                </div>
+                <div class="stat-description">
+                    Still need to be completed
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Completed</div>
+                <div class="stat-value">
+                
+                </div>
+                <div class="stat-description">
+                    Finished this month
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Calendar -->
+        <div class="calendar-container">
+
+            <div class="calendar-header">
+
+                <a class="calendar-nav"
+                   href="calendar.html?month=&year=">
+                    ‹
+                </a>
+
+                <h2> </h2>
+
+                <a class="calendar-nav"
+                   href="calendar.html?month=&year=">
+                    ›
+                </a>
+
+            </div>
+
+            <div class="calendar-weekdays">
+                
+                    <div></div>
+                
+            </div>
+
+            <div class="calendar-grid">
+
+                
+                    <div class="calendar-day empty-day"></div>
+                
+
+                
+
+                    
+
+                    <div class="calendar-day ">
+
+                        <div class="calendar-day-number">
+                            
+                            
+                                <span class="today-label">Today</span>
+                            
+                        </div>
+
+                        <div class="calendar-day-tasks">
+
+                            
+
+                                <a href="tasks.html"
+                                   class="calendar-task "
+                                   title="">
+
+                                    
+
+                                </a>
+
+                            
+
+                            
+                                <div class="calendar-more">
+                                    + more
+                                </div>
+                            
+
+                        </div>
+
+                    </div>
+
+                
+
+            </div>
+
+            <!-- Legend -->
+            <div class="calendar-legend">
+
+                <div>
+                    <span class="legend-dot pending-dot"></span>
+                    Pending
+                </div>
+
+                <div>
+                    <span class="legend-dot completed-dot"></span>
+                    Completed
+                </div>
+
+                <div>
+                    <span class="legend-dot today-dot"></span>
+                    Today
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../assets/js/script.js"></script>
+
+<script src="../assets/js/github-pages-mode.js"></script>
+</body>
+</html>

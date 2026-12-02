@@ -1,0 +1,441 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Tasks | BloomTask</title>
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- BRAND AND TOP ACTIONS -->
+    <div class="brand">
+
+        <div class="brand-logo">
+    <img
+        src="../assets/images/bloomtask-logo.png"
+        alt="BloomTask Logo"
+        class="brand-icon"
+    >
+
+    <div class="brand-text">
+        <div class="brand-name">BloomTask</div>
+        <div class="brand-subtitle">
+            PERSONAL WORKSPACE
+        </div>
+    </div>
+</div>
+
+        <div class="brand-actions">
+
+            <!-- LIGHT / DARK MODE -->
+            <button
+                type="button"
+                class="brand-action-btn"
+                data-theme-toggle
+                title="Toggle Light/Dark Mode"
+                aria-label="Toggle Light/Dark Mode"
+            >
+                <span data-theme-icon>☀</span>
+                <span data-theme-label class="visually-hidden">
+                    Light Mode
+                </span>
+            </button>
+
+            <!-- SIGN OUT -->
+            <a
+                href="../login.html"
+                class="brand-action-btn"
+                title="Sign Out"
+                aria-label="Sign Out"
+            >
+                ↪
+            </a>
+
+        </div>
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="sidebar-label">Workspace</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/dashboard.html"
+           class="nav-link ">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="../pages/tasks.html"
+           class="nav-link ">
+            <span class="nav-icon">▤</span>
+            My Tasks
+        </a>
+
+        <a href="../pages/focus.html"
+            class="nav-link ">
+            <span class="nav-icon">◷</span>
+            Focus Mode
+        </a>
+
+        <a href="../pages/smart-planner.html"
+            class="nav-link ">
+            <span class="nav-icon">✦</span>
+            Smart Planner
+        </a>
+
+        <a href="../pages/bloom-ai.html"
+            class="nav-link ">
+            <span class="nav-icon">⌘</span>
+            Bloom AI
+        </a>
+
+        <a href="../pages/categories.html"
+           class="nav-link ">
+            <span class="nav-icon">◈</span>
+            Categories
+        </a>
+
+        <a href="../pages/calendar.html"
+           class="nav-link ">
+            <span class="nav-icon">▦</span>
+            Calendar
+        </a>
+
+        <a href="../pages/analytics.html"
+           class="nav-link ">
+            <span class="nav-icon">▥</span>
+            Analytics
+        </a>
+
+        <a href="../pages/achievements.html"
+            class="nav-link ">
+            <span class="nav-icon">🏆</span>
+            Achievements
+        </a>
+
+    </nav>
+
+    <!-- ACCOUNT -->
+    <div class="sidebar-label">Account</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/profile.html"
+           class="nav-link ">
+            <span class="nav-icon">♙</span>
+            My Profile
+        </a>
+
+        <a href="../pages/settings.html"
+           class="nav-link ">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<main class="main-content">
+<div class="page-container">
+
+<div class="page-header">
+<div class="page-header-top">
+<button type="button" class="mobile-menu-button" id="mobileMenuButton">☰</button>
+<div>
+<h1></h1>
+<p class="page-subtitle">
+
+</p>
+</div>
+</div>
+
+
+<a href="tasks.html#taskForm" class="btn btn-primary">+ New Task</a>
+
+</div>
+
+
+<div class="alert alert-" data-auto-dismiss>
+
+</div>
+
+
+
+<div class="alert alert-danger"></div>
+
+
+<!-- NORMAL MODE -->
+
+
+<section class="card-grid">
+<div class="stat-card">
+<div class="stat-label">All Tasks</div>
+<div class="stat-value"></div>
+</div>
+
+<div class="stat-card">
+<div class="stat-label">Pending</div>
+<div class="stat-value"></div>
+</div>
+
+<div class="stat-card">
+<div class="stat-label">Completed</div>
+<div class="stat-value"></div>
+</div>
+
+<div class="stat-card">
+<div class="stat-label">Showing</div>
+<div class="stat-value"></div>
+</div>
+</section>
+
+<section class="card mb-3" id="taskForm">
+<div class="card-header">
+<h2></h2>
+
+<a href="tasks.html" class="btn btn-secondary btn-sm">Cancel Edit</a>
+
+</div>
+
+<form method="POST" action="tasks.html">
+<input type="hidden" name="csrf_token" value="">
+<input type="hidden" name="action" value="">
+
+
+<input type="hidden" name="task_id" value="">
+
+
+<div class="form-group">
+<label class="form-label">Task Title *</label>
+<input type="text" name="title" class="form-control" maxlength="150"
+value="" required>
+</div>
+
+<div class="form-group">
+<label class="form-label">Description</label>
+<textarea name="description" class="form-control"></textarea>
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Category</label>
+<select name="category" class="form-control">
+
+<option value=""
+>
+
+</option>
+
+</select>
+</div>
+
+<div class="form-group">
+<label class="form-label">Priority</label>
+<select name="priority" class="form-control">
+
+<option value=""
+>
+
+</option>
+
+</select>
+</div>
+</div>
+
+<div class="form-group">
+<label class="form-label">Due Date</label>
+<input type="date" name="due_date" class="form-control"
+value="">
+</div>
+
+<button type="submit" class="btn btn-primary">
+
+</button>
+</form>
+</section>
+
+<section class="card mb-3">
+<div class="card-header"><h3>Find Your Tasks</h3></div>
+
+<form method="GET" action="tasks.html">
+<div class="filter-bar">
+
+<input type="search" name="search" class="form-control search-box"
+placeholder="Search tasks..." value="">
+
+<select name="status" class="form-control">
+<option value="">All Statuses</option>
+<option value="Pending" >Pending</option>
+<option value="Completed" >Completed</option>
+</select>
+
+<select name="priority" class="form-control">
+<option value="">All Priorities</option>
+
+<option value="" >
+
+</option>
+
+</select>
+
+<select name="category" class="form-control">
+<option value="">All Categories</option>
+
+<option value="" >
+
+</option>
+
+</select>
+
+<select name="sort" class="form-control">
+<option value="newest">Newest</option>
+<option value="oldest" >Oldest</option>
+<option value="due_date" >Due Date</option>
+<option value="priority" >Priority</option>
+</select>
+
+<button type="submit" class="btn btn-primary">Apply</button>
+<a href="tasks.html" class="btn btn-secondary">Reset</a>
+
+</div>
+</form>
+</section>
+
+
+
+<section class="card mb-3">
+<div class="card-header">
+<h2>Search Results</h2>
+<a href="tasks.html" class="btn btn-secondary btn-sm">Clear Search</a>
+</div>
+
+<p class="page-subtitle">
+ result(s) found for
+<strong>""</strong>
+</p>
+
+<form method="GET" action="tasks.html">
+<div class="filter-bar">
+<input type="search" name="search" class="form-control search-box"
+value="" placeholder="Search tasks..." required>
+<button type="submit" class="btn btn-primary">Search Again</button>
+</div>
+</form>
+</section>
+
+
+
+<!-- TASK RESULTS -->
+<section class="card">
+
+<div class="card-header">
+<h2></h2>
+
+<form method="GET" action="tasks.html">
+
+
+<input type="hidden" name="" value="">
+
+
+<input type="hidden" name="export" value="csv">
+<button type="submit" class="btn btn-secondary btn-sm">Export CSV</button>
+</form>
+</div>
+
+
+
+<div class="empty-state">
+<div class="empty-icon">✦</div>
+<h3></h3>
+<p></p>
+</div>
+
+
+
+<div class="task-list">
+
+
+
+
+
+<div class="task-item ">
+
+<form method="POST" action="tasks.html">
+<input type="hidden" name="csrf_token" value="">
+<input type="hidden" name="action" value="toggle">
+<input type="hidden" name="task_id" value="">
+<button type="submit" class="btn btn-secondary btn-sm">
+
+</button>
+</form>
+
+<div class="task-details">
+<div class="task-title"></div>
+
+
+<div class="task-meta"></div>
+
+
+<div class="task-meta">
+ ·
+
+</div>
+
+<div class="flex gap-1 mt-1">
+<span class="badge "></span>
+
+
+<span class="badge badge-success">Completed</span>
+
+<span class="badge badge-danger">Overdue</span>
+
+<span class="badge badge-warning">Pending</span>
+
+</div>
+</div>
+
+<div class="task-actions">
+<a href="tasks.html?edit=#taskForm"
+class="btn btn-secondary btn-sm">Edit</a>
+
+<form method="POST" action="tasks.html"
+onsubmit="return confirm('Delete this task?');">
+<input type="hidden" name="csrf_token" value="">
+<input type="hidden" name="action" value="delete">
+<input type="hidden" name="task_id" value="">
+<button type="submit" class="btn btn-danger btn-sm">Delete</button>
+</form>
+</div>
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+</div>
+</main>
+</div>
+
+<script src="../assets/js/script.js"></script>
+<script src="../assets/js/github-pages-mode.js"></script>
+</body>
+</html>

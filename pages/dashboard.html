@@ -1,0 +1,604 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | BloomTask</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="../assets/images/favicon.svg">
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- BRAND AND TOP ACTIONS -->
+    <div class="brand">
+
+        <div class="brand-logo">
+    <img
+        src="../assets/images/bloomtask-logo.png"
+        alt="BloomTask Logo"
+        class="brand-icon"
+    >
+
+    <div class="brand-text">
+        <div class="brand-name">BloomTask</div>
+        <div class="brand-subtitle">
+            PERSONAL WORKSPACE
+        </div>
+    </div>
+</div>
+
+        <div class="brand-actions">
+
+            <!-- LIGHT / DARK MODE -->
+            <button
+                type="button"
+                class="brand-action-btn"
+                data-theme-toggle
+                title="Toggle Light/Dark Mode"
+                aria-label="Toggle Light/Dark Mode"
+            >
+                <span data-theme-icon>☀</span>
+                <span data-theme-label class="visually-hidden">
+                    Light Mode
+                </span>
+            </button>
+
+            <!-- SIGN OUT -->
+            <a
+                href="../login.html"
+                class="brand-action-btn"
+                title="Sign Out"
+                aria-label="Sign Out"
+            >
+                ↪
+            </a>
+
+        </div>
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="sidebar-label">Workspace</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/dashboard.html"
+           class="nav-link ">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="../pages/tasks.html"
+           class="nav-link ">
+            <span class="nav-icon">▤</span>
+            My Tasks
+        </a>
+
+        <a href="../pages/focus.html"
+            class="nav-link ">
+            <span class="nav-icon">◷</span>
+            Focus Mode
+        </a>
+
+        <a href="../pages/smart-planner.html"
+            class="nav-link ">
+            <span class="nav-icon">✦</span>
+            Smart Planner
+        </a>
+
+        <a href="../pages/bloom-ai.html"
+            class="nav-link ">
+            <span class="nav-icon">⌘</span>
+            Bloom AI
+        </a>
+
+        <a href="../pages/categories.html"
+           class="nav-link ">
+            <span class="nav-icon">◈</span>
+            Categories
+        </a>
+
+        <a href="../pages/calendar.html"
+           class="nav-link ">
+            <span class="nav-icon">▦</span>
+            Calendar
+        </a>
+
+        <a href="../pages/analytics.html"
+           class="nav-link ">
+            <span class="nav-icon">▥</span>
+            Analytics
+        </a>
+
+        <a href="../pages/achievements.html"
+            class="nav-link ">
+            <span class="nav-icon">🏆</span>
+            Achievements
+        </a>
+
+    </nav>
+
+    <!-- ACCOUNT -->
+    <div class="sidebar-label">Account</div>
+
+    <nav class="sidebar-nav">
+
+        <a href="../pages/profile.html"
+           class="nav-link ">
+            <span class="nav-icon">♙</span>
+            My Profile
+        </a>
+
+        <a href="../pages/settings.html"
+           class="nav-link ">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </a>
+
+    </nav>
+
+</aside>
+
+
+    <main class="main-content">
+
+        <div class="page-container">
+
+            <!-- =================================
+                 PAGE HEADER
+            ================================== -->
+
+            <div class="page-header">
+
+                <div class="page-header-top">
+
+                    <button type="button"
+                            class="mobile-menu-button"
+                            id="mobileMenuButton">
+                        ☰
+                    </button>
+
+                    <div>
+                        <p class="page-subtitle">
+                            
+                        </p>
+
+                        <h1>
+                            ,
+                            <span class="text-gold">
+                                
+                            </span>
+                        </h1>
+
+                        <p>
+                            A new day is another opportunity
+                            to accomplish something meaningful.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div>
+                    <a href="tasks.html"
+                       class="btn btn-primary">
+                        + Add New Task
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 STATISTICS
+            ================================== -->
+
+            <section class="card-grid">
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Tasks</div>
+
+                    <div class="stat-value">
+                        
+                    </div>
+
+                    <div class="stat-description">
+                        All your tasks
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Completed</div>
+
+                    <div class="stat-value">
+                        
+                    </div>
+
+                    <div class="stat-description">
+                        Successfully finished
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Pending</div>
+
+                    <div class="stat-value">
+                        
+                    </div>
+
+                    <div class="stat-description">
+                        Awaiting completion
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Overdue</div>
+
+                    <div class="stat-value text-danger">
+                        
+                    </div>
+
+                    <div class="stat-description">
+                        Past their due date
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 PRODUCTIVITY + CHART
+            ================================== -->
+
+            <section class="dashboard-split">
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3>Productivity</h3>
+                    </div>
+
+                    <div class="text-center">
+
+                        <div class="stat-value"
+                             style="font-size: 48px;">
+                            %
+                        </div>
+
+                        <p>
+                            Overall completion rate
+                        </p>
+
+                    </div>
+
+                    <div class="progress mt-2">
+                        <div class="progress-bar"
+                             style="width: %;">
+                        </div>
+                    </div>
+
+                    <p class="mt-2">
+                         of
+                         tasks completed.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3>Weekly Productivity</h3>
+
+                        <span class="badge badge-gold">
+                            Last 7 Days
+                        </span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 RECENT TASKS
+                 ================================== -->
+
+            <section class="card mb-3">
+
+                <div class="card-header">
+
+                    <h2>Recent Tasks</h2>
+
+                    <a href="tasks.html"
+                       class="btn btn-secondary btn-sm">
+                        View All
+                    </a>
+
+                </div>
+
+                
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">✦</div>
+
+                        <h3>Your journey begins here</h3>
+
+                        <p>
+                            Create your first task and start
+                            organising your day.
+                        </p>
+
+                        <a href="tasks.html"
+                           class="btn btn-primary">
+                            Create First Task
+                        </a>
+
+                    </div>
+
+                
+
+                    <div class="table-wrapper">
+
+                        <table class="table">
+
+                            <thead>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Category</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Due Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                            
+
+                                <tr>
+
+                                    <td>
+
+                                        <strong>
+                                            
+                                        </strong>
+
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+
+                                        
+
+                                        <span class="badge ">
+                                            
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        
+
+                                            <span class="badge badge-success">
+                                                Completed
+                                            </span>
+
+                                        
+
+                                            <span class="badge badge-warning">
+                                                Pending
+                                            </span>
+
+                                        
+
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                </tr>
+
+                            
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                
+
+            </section>
+
+            <!-- =================================
+                 UPCOMING DEADLINES
+                 ================================== -->
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <h2>Upcoming Deadlines</h2>
+
+                    <a href="calendar.html"
+                       class="btn btn-secondary btn-sm">
+                        View Calendar
+                    </a>
+
+                </div>
+
+                
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">♧</div>
+                        
+                        <h3>Nothing due soon</h3>
+
+                        <p>
+                            Enjoy your breathing space
+                            or plan your next task.
+                        </p>
+
+                    </div>
+
+                
+
+                    <div class="task-list">
+
+                        
+
+                            <div class="task-item">
+
+                                <div class="avatar">✦</div>
+
+                                <div class="task-details">
+
+                                    <div class="task-title">
+                                        
+                                    </div>
+
+                                    <div class="task-meta">
+
+                                        
+
+                                        &nbsp;·&nbsp;
+
+                                        
+
+                                    </div>
+
+                                </div>
+
+                                <span class="badge badge-gold">
+                                    
+                                </span>
+
+                            </div>
+
+                        
+
+                    </div>
+
+                
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- =================================
+     CHART.JS
+================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="../assets/js/script.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chartCanvas = document.getElementById("weeklyChart");
+
+    if (chartCanvas && typeof Chart !== "undefined") {
+
+        const labels = ;
+        const values = ;
+
+        const gold = getComputedStyle(document.documentElement)
+            .getPropertyValue("--gold").trim();
+
+        const muted = getComputedStyle(document.documentElement)
+            .getPropertyValue("--text-muted").trim();
+
+        new Chart(chartCanvas, {
+
+            type: "bar",
+
+            data: {
+                labels: labels,
+
+                datasets: [{
+                    label: "Completed Tasks",
+                    data: values,
+                    backgroundColor: gold,
+                    borderRadius: 6,
+                    barThickness: 22
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: muted
+                        }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0,
+                            color: muted
+                        },
+                        grid: {
+                            color: "rgba(150,150,150,0.10)"
+                        }
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+<script src="../assets/js/github-pages-mode.js"></script>
+</body>
+</html>
